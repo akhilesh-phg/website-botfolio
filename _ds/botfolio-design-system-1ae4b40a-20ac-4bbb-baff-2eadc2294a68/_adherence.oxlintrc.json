@@ -1,0 +1,334 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "components/forms/**",
+              "components/media/**",
+              "components/navigation/**",
+              "ui_kits/marketing/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Botfolio Sans))/i]",
+        "message": "Font not provided by the design system. Available: Botfolio Sans."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: tone, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|outline|ink|signal|verified)$/]",
+        "message": "<Badge> tone must be one of 'default' | 'outline' | 'ink' | 'signal' | 'verified'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|as|icon|iconRight|disabled|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, as, icon, iconRight, disabled, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|consent)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'consent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<Button> as must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute > JSXIdentifier[name!=/^(?:color|dotColor|children|key|ref|className|style|children)$/]",
+        "message": "<Eyebrow> doesn't accept that prop. Declared props: color, dotColor, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavPill'] > JSXAttribute > JSXIdentifier[name!=/^(?:logoSrc|brand|links|active|onSearch|key|ref|className|style|children)$/]",
+        "message": "<NavPill> doesn't accept that prop. Declared props: logoSrc, brand, links, active, onSearch."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PortraitCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|alt|eyebrow|title|size|tone|align|onOpen|key|ref|className|style|children)$/]",
+        "message": "<PortraitCard> doesn't accept that prop. Declared props: image, alt, eyebrow, title, size, tone, align, onOpen."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PortraitCard'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center)$/]",
+        "message": "<PortraitCard> align must be one of 'left' | 'center'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SatelliteCTA'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|label|as|key|ref|className|style|children)$/]",
+        "message": "<SatelliteCTA> doesn't accept that prop. Declared props: size, label, as."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SatelliteCTA'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<SatelliteCTA> as must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|options|tone|key|ref|className|style|children)$/]",
+        "message": "<Select> doesn't accept that prop. Declared props: value, options, tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:light|onInk)$/]",
+        "message": "<Select> tone must be one of 'light' | 'onInk'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FooterColumn'] > JSXAttribute > JSXIdentifier[name!=/^(?:header|links|iconed|key|ref|className|style|children)$/]",
+        "message": "<FooterColumn> doesn't accept that prop. Declared props: header, links, iconed."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|icon|fullWidth|inputStyle|key|ref|className|style|children)$/]",
+        "message": "<TextField> doesn't accept that prop. Declared props: label, icon, fullWidth, inputStyle."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Eyebrow": {
+        "replaces": []
+      },
+      "NavPill": {
+        "replaces": []
+      },
+      "PortraitCard": {
+        "replaces": []
+      },
+      "SatelliteCTA": {
+        "replaces": []
+      },
+      "Select": {
+        "replaces": []
+      },
+      "FooterColumn": {
+        "replaces": []
+      },
+      "TextField": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-arc",
+      "--accent-deep",
+      "--border-hairline",
+      "--border-on-ink",
+      "--border-strong",
+      "--card-pad",
+      "--color-bone",
+      "--color-canvas",
+      "--color-charcoal",
+      "--color-clay",
+      "--color-ghost",
+      "--color-granite",
+      "--color-graphite",
+      "--color-ink",
+      "--color-lifted",
+      "--color-link",
+      "--color-signal",
+      "--color-signal-light",
+      "--color-slate",
+      "--color-taupe",
+      "--color-white",
+      "--cta-fill",
+      "--cta-text",
+      "--font-display",
+      "--font-sans",
+      "--fw-body",
+      "--fw-bold",
+      "--fw-medium",
+      "--layout-gutter",
+      "--layout-max",
+      "--nav-top",
+      "--radius-circle",
+      "--radius-consent",
+      "--radius-cta",
+      "--radius-pill",
+      "--radius-stadium",
+      "--radius-xs",
+      "--section-pad-y",
+      "--section-pad-y-mobile",
+      "--shadow-0",
+      "--shadow-1",
+      "--shadow-2",
+      "--shadow-3",
+      "--space-1",
+      "--space-12",
+      "--space-16",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-6",
+      "--space-8",
+      "--surface-alt",
+      "--surface-canvas",
+      "--surface-footer",
+      "--surface-lifted",
+      "--surface-raised",
+      "--t-body-line",
+      "--t-body-size",
+      "--t-body-track",
+      "--t-eyebrow-line",
+      "--t-eyebrow-size",
+      "--t-eyebrow-track",
+      "--t-footer-line",
+      "--t-footer-size",
+      "--t-ghost-size",
+      "--t-ghost-track",
+      "--t-h1-line",
+      "--t-h1-size",
+      "--t-h1-track",
+      "--t-h2-line",
+      "--t-h2-size",
+      "--t-h2-track",
+      "--t-h3-line",
+      "--t-h3-size",
+      "--t-h3-track",
+      "--t-h4-line",
+      "--t-h4-size",
+      "--t-h4-track",
+      "--t-label-line",
+      "--t-label-size",
+      "--t-label-track",
+      "--text-link",
+      "--text-muted",
+      "--text-on-ink",
+      "--text-primary",
+      "--text-secondary",
+      "--text-whisper"
+    ],
+    "tokenKinds": {
+      "--color-signal": "color",
+      "--color-signal-light": "color",
+      "--color-clay": "color",
+      "--color-ink": "color",
+      "--color-charcoal": "color",
+      "--color-graphite": "color",
+      "--color-granite": "color",
+      "--color-slate": "color",
+      "--color-taupe": "color",
+      "--color-ghost": "color",
+      "--color-canvas": "color",
+      "--color-lifted": "color",
+      "--color-white": "color",
+      "--color-bone": "color",
+      "--color-link": "color",
+      "--surface-canvas": "color",
+      "--surface-lifted": "color",
+      "--surface-raised": "color",
+      "--surface-alt": "color",
+      "--surface-footer": "color",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-muted": "font",
+      "--text-whisper": "font",
+      "--text-on-ink": "font",
+      "--text-link": "font",
+      "--accent": "color",
+      "--accent-arc": "color",
+      "--accent-deep": "color",
+      "--border-strong": "color",
+      "--border-hairline": "color",
+      "--border-on-ink": "color",
+      "--cta-fill": "color",
+      "--cta-text": "font",
+      "--font-sans": "font",
+      "--font-display": "font",
+      "--fw-body": "font",
+      "--fw-medium": "font",
+      "--fw-bold": "font",
+      "--t-h1-size": "spacing",
+      "--t-h1-line": "spacing",
+      "--t-h1-track": "spacing",
+      "--t-h2-size": "spacing",
+      "--t-h2-line": "spacing",
+      "--t-h2-track": "spacing",
+      "--t-h3-size": "spacing",
+      "--t-h3-line": "spacing",
+      "--t-h3-track": "spacing",
+      "--t-h4-size": "spacing",
+      "--t-h4-line": "spacing",
+      "--t-h4-track": "font",
+      "--t-eyebrow-size": "spacing",
+      "--t-eyebrow-line": "spacing",
+      "--t-eyebrow-track": "spacing",
+      "--t-body-size": "spacing",
+      "--t-body-line": "spacing",
+      "--t-body-track": "font",
+      "--t-label-size": "spacing",
+      "--t-label-line": "spacing",
+      "--t-label-track": "spacing",
+      "--t-footer-size": "spacing",
+      "--t-footer-line": "spacing",
+      "--t-ghost-size": "spacing",
+      "--t-ghost-track": "spacing",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-12": "spacing",
+      "--space-16": "spacing",
+      "--layout-max": "spacing",
+      "--layout-gutter": "spacing",
+      "--section-pad-y": "spacing",
+      "--section-pad-y-mobile": "spacing",
+      "--card-pad": "spacing",
+      "--nav-top": "spacing",
+      "--radius-xs": "radius",
+      "--radius-cta": "radius",
+      "--radius-consent": "radius",
+      "--radius-stadium": "radius",
+      "--radius-pill": "radius",
+      "--radius-circle": "radius",
+      "--shadow-0": "shadow",
+      "--shadow-1": "shadow",
+      "--shadow-2": "shadow",
+      "--shadow-3": "shadow"
+    },
+    "fontFamilies": [
+      "Botfolio Sans"
+    ]
+  }
+}

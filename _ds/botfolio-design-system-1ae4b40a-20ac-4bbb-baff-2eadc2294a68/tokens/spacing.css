@@ -1,0 +1,22 @@
+/* ============================================================
+   Botfolio — Spacing tokens
+   Base unit 8px. Powers-of-8 scale.
+   ============================================================ */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* ---- Layout ---- */
+  --layout-max: 1280px;       /* centered content cap */
+  --layout-gutter: 48px;      /* desktop horizontal gutter */
+  --section-pad-y: 128px;     /* major section vertical padding (desktop) */
+  --section-pad-y-mobile: 56px;
+  --card-pad: 40px;           /* card internal padding (desktop) */
+  --nav-top: 24px;            /* floating nav margin from viewport top */
+}

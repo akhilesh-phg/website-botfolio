@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/botfolio-design-system-1ae4b40a-20ac-4bbb-baff-2eadc2294a68/styles.css">
+<style>
+  body { background: var(--color-canvas); margin: 0; }
+  @keyframes bf-spin { to { transform: rotate(360deg); } }
+  .bf-orbit { transform-box: fill-box; transform-origin: center; animation: bf-spin 85s linear infinite; }
+  .bf-cta { transition: transform 130ms ease; text-decoration: none; }
+  .bf-cta:active { transform: scale(0.97); }
+  .bf-route { transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease; }
+  .bf-route:hover { box-shadow: var(--shadow-2); transform: translateY(-3px); border-color: rgba(20,20,19,0.28); }
+  .bf-field { width: 100%; font-family: var(--font-sans); font-size: 16px; font-weight: 450; color: var(--color-ink); background: var(--color-white); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 14px 18px; outline: none; transition: border-color 160ms ease, box-shadow 160ms ease; }
+  .bf-field::placeholder { color: var(--text-whisper); }
+  .bf-field:focus { border-color: var(--color-ink); box-shadow: 0 0 0 3px rgba(20,20,19,0.06); }
+  .bf-mail { color: var(--color-link); text-decoration: none; border-bottom: 1px solid rgba(56,96,190,0.35); }
+  @keyframes bf-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .reveal { opacity: 1; }
+  .reveal.in { animation: bf-rise 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+  @media (prefers-reduced-motion: reduce) { .bf-orbit { animation: none; } .reveal, .reveal.in { animation: none; opacity: 1; transform: none; } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-sans); color: var(--color-ink); background: var(--color-canvas); overflow-x: hidden;">
+
+  <dc-import name="BotfolioNav" active="contact" hint-size="100%,72px"></dc-import>
+
+  <!-- HERO -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 80px 48px 48px;">
+    <div style="max-width: 680px;">
+      <span class="botfolio-eyebrow">Contact</span>
+      <h1 style="font-size: 60px; line-height: 60px; letter-spacing: -1.6px; margin: 22px 0 0;">Let's talk.</h1>
+      <p style="font-size: 19px; line-height: 1.55; color: var(--text-muted); margin: 22px 0 0; max-width: 540px; font-weight: 450;">Tell us which of these fits, and we will route it to the right place.</p>
+    </div>
+  </section>
+
+  <!-- ROUTES -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 8px 48px 56px;">
+    <div class="reveal" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+      <sc-for list="{{ routes }}" as="route" hint-placeholder-count="3">
+        <div class="bf-route" style="background: var(--color-lifted); border: 1px solid var(--border-hairline); border-radius: 26px; padding: 34px; display: flex; flex-direction: column; min-height: 220px;">
+          <span style="display: inline-flex; align-items: center; gap: 9px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent);"></span><span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;">{{ route.label }}</span></span>
+          <h2 style="font-size: 22px; font-weight: 600; letter-spacing: -0.5px; margin: 16px 0 0;">{{ route.title }}</h2>
+          <p style="font-size: 15.5px; line-height: 1.55; color: var(--text-muted); margin: 12px 0 0; font-weight: 450;">{{ route.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FORM + DIRECT -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 48px 120px;">
+    <div class="reveal" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;">
+      <!-- form -->
+      <div style="background: var(--color-lifted); border: 1px solid var(--border-hairline); border-radius: 28px; padding: 44px;">
+        <span class="botfolio-eyebrow">Send a note</span>
+        <h2 style="font-size: 27px; font-weight: 600; letter-spacing: -0.7px; margin: 16px 0 28px;">Start the conversation.</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Name</label>
+            <input class="bf-field" type="text" placeholder="Your name">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Work email</label>
+            <input class="bf-field" type="email" placeholder="you@company.com">
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+          <label style="font-size: 13px; font-weight: 600; color: var(--text-muted);">I am reaching out as</label>
+          <select class="bf-field"><option>A builder or design partner</option><option>An investor</option><option>Press or partnerships</option><option>Something else</option></select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+          <label style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Message</label>
+          <textarea class="bf-field" rows="4" placeholder="Tell us what you are building, procuring, or curious about." style="resize: vertical;"></textarea>
+        </div>
+        <button class="bf-cta" style="margin-top: 24px; display: inline-flex; align-items: center; gap: 9px; background: var(--color-ink); color: var(--color-canvas); border: 1.5px solid var(--color-ink); border-radius: 20px; padding: 14px 30px; font-size: 16px; font-weight: 500; letter-spacing: -0.3px; cursor: pointer; font-family: var(--font-sans);">Send message<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+
+      <!-- direct -->
+      <div style="position: relative; overflow: hidden; background: radial-gradient(130% 130% at 80% 12%, #2a1d15 0%, #161311 55%, #0d0c0b 100%); border-radius: 28px; padding: 44px; color: var(--text-on-ink); display: flex; flex-direction: column;">
+        <svg viewBox="0 0 320 320" style="position: absolute; right: -50px; top: -50px; width: 280px; height: 280px; opacity: 0.7;" fill="none"><g class="bf-orbit"><circle cx="160" cy="160" r="120" stroke="rgba(243,115,56,0.28)" stroke-width="1.2"></circle><circle cx="160" cy="40" r="5" fill="#f37338"></circle></g></svg>
+        <div style="position: relative;">
+          <span class="botfolio-eyebrow" style="color: #f3f0ee;">Direct</span>
+          <p style="font-size: 16px; line-height: 1.6; color: rgba(243,240,238,0.72); margin: 18px 0 32px; font-weight: 450;">Prefer email? Reach us directly and we will get back to you.</p>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+              <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(243,240,238,0.45); font-weight: 700;">Email</span>
+              <a href="mailto:contact@purplehornbill.com" class="bf-mail" style="display: block; margin-top: 6px; font-size: 18px; color: #f6f3f0; border-bottom-color: rgba(255,255,255,0.3);"><span>contact</span><span>&#64;</span><span>purplehornbill.com</span></a>
+            </div>
+            <div>
+              <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(243,240,238,0.45); font-weight: 700;">LinkedIn</span>
+              <a href="https://www.linkedin.com/company/purplehornbill-global/" class="bf-mail" style="display: block; margin-top: 6px; font-size: 18px; color: #f6f3f0; border-bottom-color: rgba(255,255,255,0.3);">Purplehornbill Global</a>
+            </div>
+          </div>
+        </div>
+        <div style="position: relative; margin-top: auto; padding-top: 32px; display: flex; align-items: center; gap: 11px;">
+          <img src="assets/purplehornbill.png" alt="Purplehornbill" style="height: 26px; width: auto; opacity: 0.9;">
+          <span style="font-size: 13px; color: rgba(243,240,238,0.5);">Purplehornbill Global Private Limited</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="BotfolioFooter" hint-size="100%,560px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(e => io.observe(e));
+  }
+  renderVals() {
+    return {
+      routes: [
+        { label: "Investors", title: "Building the infrastructure layer.", body: "Building the infrastructure layer for agent commerce. Reach out for the deck and a conversation." },
+        { label: "Builders & partners", title: "List, hire, or shape the product.", body: "Want to list an agent, hire one, or shape the early product. Get early access." },
+        { label: "Everything else", title: "We read all of it.", body: "Press, partnerships, or a question. We read all of it." },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* ============================================================
+   Botfolio — base element defaults.
+   Sets the warm canvas + one-font system as the page default so any
+   surface that links styles.css inherits the editorial tone.
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-body);
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-line);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+h1 { font-size: var(--t-h1-size); line-height: var(--t-h1-line); letter-spacing: var(--t-h1-track); }
+h2 { font-size: var(--t-h2-size); line-height: var(--t-h2-line); letter-spacing: var(--t-h2-track); }
+h3 { font-size: var(--t-h3-size); line-height: var(--t-h3-line); letter-spacing: var(--t-h3-track); }
+h4 { font-size: var(--t-h4-size); line-height: var(--t-h4-line); font-weight: var(--fw-bold); }
+
+p { margin: 0; }
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+/* ---- Reusable primitives ---- */
+
+/* Eyebrow label: accent dot + uppercase tracked text */
+.botfolio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-eyebrow-size);
+  line-height: var(--t-eyebrow-line);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--t-eyebrow-track);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.botfolio-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}

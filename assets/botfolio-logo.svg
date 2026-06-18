@@ -1,0 +1,6 @@
+<svg width="180" height="40" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Botfolio">
+  <circle cx="20" cy="20" r="17.25" stroke="#f37338" stroke-width="1.5"></circle>
+  <circle cx="20" cy="20" r="8.5" fill="#141413"></circle>
+  <circle cx="20" cy="2.75" r="3.5" fill="#cf4500"></circle>
+  <text x="50" y="27.5" font-family="&#39;Sofia Sans&#39;, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.7" fill="#141413">Botfolio</text>
+</svg>

@@ -1,0 +1,13 @@
+/* ============================================================
+   Botfolio — Radius tokens
+   Unusual scale: tiny (<=6), medium-large (20-40), or full-pill (99+).
+   The 8-16 middle ground is deliberately absent.
+   ============================================================ */
+:root {
+  --radius-xs: 4px;     /* tiny decorative chips */
+  --radius-cta: 20px;   /* signature button radius */
+  --radius-consent: 24px; /* orange consent pills, modal inner chips */
+  --radius-stadium: 40px; /* hero media frames, large containers, H2 pill labels */
+  --radius-pill: 999px; /* full pill — nav, carousel cards, chips, selectors */
+  --radius-circle: 50%; /* circular portraits, icon buttons, satellites */
+}

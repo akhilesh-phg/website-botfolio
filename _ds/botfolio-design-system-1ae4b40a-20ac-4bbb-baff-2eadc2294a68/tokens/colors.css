@@ -1,0 +1,56 @@
+/* ============================================================
+   Botfolio — Color tokens
+   Warm editorial palette: putty-cream canvas, warm ink, signal orange.
+   Base values first, semantic aliases below.
+   ============================================================ */
+:root {
+  /* ---- Brand accent (signal orange family) ---- */
+  --color-signal: #cf4500;       /* burnt rust — the page's one aggressive color */
+  --color-signal-light: #f37338; /* carroty orange — orbital arcs, active cues */
+  --color-clay: #9a3a0a;         /* deep rust — secondary link-style buttons */
+
+  /* ---- Ink / neutrals (all warm-tinted) ---- */
+  --color-ink: #141413;          /* warm near-black — primary CTAs, headings, footer */
+  --color-charcoal: #262627;     /* softer black text alternate */
+  --color-graphite: #565656;     /* link / inline body accent */
+  --color-granite: #555555;      /* deep gray body accent */
+  --color-slate: #696969;        /* muted secondary text */
+  --color-taupe: #d1cdc7;        /* whisper / disabled text on cream */
+  --color-ghost: #e8e2da;        /* cream-on-cream ghost watermark headlines */
+
+  /* ---- Surfaces ---- */
+  --color-canvas: #f3f0ee;       /* warm putty body canvas — never pure white */
+  --color-lifted: #fcfbfa;       /* one step lighter — raised "paper on paper" */
+  --color-white: #ffffff;        /* nav pill, modal cards, satellite CTAs */
+  --color-bone: #f4f4f4;         /* cool-gray alternate subregion surface */
+
+  /* ---- Semantic / link ---- */
+  --color-link: #3860be;         /* dusty deep blue — inline links, callouts */
+
+  /* ============================================================
+     Semantic aliases — reference these in components.
+     ============================================================ */
+  --surface-canvas: var(--color-canvas);
+  --surface-lifted: var(--color-lifted);
+  --surface-raised: var(--color-white);
+  --surface-alt: var(--color-bone);
+  --surface-footer: var(--color-ink);
+
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-slate);
+  --text-muted: var(--color-granite);
+  --text-whisper: var(--color-taupe);
+  --text-on-ink: var(--color-canvas);   /* cream, not pure white, on dark */
+  --text-link: var(--color-link);
+
+  --accent: var(--color-signal);         /* signal / consent / eyebrow dot */
+  --accent-arc: var(--color-signal-light); /* decorative orbital lines only */
+  --accent-deep: var(--color-clay);
+
+  --border-strong: var(--color-ink);     /* 1.5px pill button outlines */
+  --border-hairline: rgba(20, 20, 19, 0.18); /* low-opacity functional lines */
+  --border-on-ink: rgba(255, 255, 255, 0.4);  /* outlines on footer */
+
+  --cta-fill: var(--color-ink);
+  --cta-text: var(--color-canvas);
+}
