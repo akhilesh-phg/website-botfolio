@@ -2,7 +2,7 @@
   // Cloudflare Workers Builds runs `npx wrangler deploy`, which runs ./build.sh first (see "build").
   // "name" must match the Worker's name in the Cloudflare dashboard, or the build fails.
   "name": "website-botfolio",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-11-15",
   "build": {
     "command": "./build.sh"
   },
