@@ -12,7 +12,7 @@ cp -r uploads dist/uploads
 cp support.js dist/support.js
 
 # Copy page files, renaming to URL-friendly .html names
-cp "Home.dc.html" dist/index.html
+cp "index.html" dist/index.html
 cp "Blog.dc.html" dist/blog.html
 cp "Company.dc.html" dist/company.html
 cp "Contact.dc.html" dist/contact.html
@@ -30,6 +30,7 @@ cp "Botfolio Hero Directions.dc.html" "dist/Botfolio Hero Directions.dc.html"
 # Map old .dc.html names → new filenames
 find dist -name "*.html" -exec sed -i \
   -e 's|href="Home\.dc\.html"|href="/"|g' \
+  -e 's|href="index\.html"|href="/"|g' \
   -e 's|href="Blog\.dc\.html"|href="/blog.html"|g' \
   -e 's|href="Company\.dc\.html"|href="/company.html"|g' \
   -e 's|href="Contact\.dc\.html"|href="/contact.html"|g' \
@@ -38,6 +39,7 @@ find dist -name "*.html" -exec sed -i \
   -e 's|href="Privacy\.dc\.html"|href="/privacy.html"|g' \
   -e 's|href="Vision\.dc\.html"|href="/vision.html"|g' \
   -e 's|"Home\.dc\.html"|"/"|g' \
+  -e 's|"index\.html"|"/"|g' \
   -e 's|"Blog\.dc\.html"|"/blog.html"|g' \
   -e 's|"Company\.dc\.html"|"/company.html"|g' \
   -e 's|"Contact\.dc\.html"|"/contact.html"|g' \

@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers Builds runs `./build.sh` and then `npx wrangler deploy`.
+  // "name" must match the Worker's name in the Cloudflare dashboard, or the build fails.
+  "name": "botfolio-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
