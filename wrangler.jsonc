@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers Builds runs `npx wrangler deploy`, which runs ./build.sh first (see "build").
+  // "name" must match the Worker's name in the Cloudflare dashboard, or the build fails.
+  "name": "silent-grass-6451",
+  "compatibility_date": "2026-11-15",
+  "build": {
+    "command": "./build.sh"
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
