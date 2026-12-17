@@ -33,19 +33,19 @@
   <dc-import name="BotfolioNav" active="contact" hint-size="100%,72px"></dc-import>
 
   <!-- HERO -->
-  <section style="max-width: 1280px; margin: 0 auto; padding: 80px 48px 48px;">
+  <section style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 8vw, 80px) clamp(16px, 4vw, 48px) clamp(28px, 5vw, 48px);">
     <div style="max-width: 680px;">
       <span class="botfolio-eyebrow">Contact</span>
-      <h1 style="font-size: 60px; line-height: 60px; letter-spacing: -1.6px; margin: 22px 0 0;">Let's talk.</h1>
-      <p style="font-size: 19px; line-height: 1.55; color: var(--text-muted); margin: 22px 0 0; max-width: 540px; font-weight: 450;">Tell us which of these fits, and we will route it to the right place.</p>
+      <h1 style="font-size: clamp(34px, 7vw, 60px); line-height: 1.02; letter-spacing: -1.6px; margin: 22px 0 0;">Let's talk.</h1>
+      <p style="font-size: clamp(16px, 3vw, 19px); line-height: 1.55; color: var(--text-muted); margin: 22px 0 0; max-width: 540px; font-weight: 450;">Tell us which of these fits, and we will route it to the right place.</p>
     </div>
   </section>
 
   <!-- ROUTES -->
-  <section style="max-width: 1280px; margin: 0 auto; padding: 8px 48px 56px;">
-    <div class="reveal" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+  <section style="max-width: 1280px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 48px) clamp(32px, 5vw, 56px);">
+    <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
       <sc-for list="{{ routes }}" as="route" hint-placeholder-count="3">
-        <div class="bf-route" style="background: var(--color-lifted); border: 1px solid var(--border-hairline); border-radius: 26px; padding: 34px; display: flex; flex-direction: column; min-height: 220px;">
+        <div class="bf-route" style="background: var(--color-lifted); border: 1px solid var(--border-hairline); border-radius: 26px; padding: clamp(24px, 5vw, 34px); display: flex; flex-direction: column; min-height: 220px;">
           <span style="display: inline-flex; align-items: center; gap: 9px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent);"></span><span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;">{{ route.label }}</span></span>
           <h2 style="font-size: 22px; font-weight: 600; letter-spacing: -0.5px; margin: 16px 0 0;">{{ route.title }}</h2>
           <p style="font-size: 15.5px; line-height: 1.55; color: var(--text-muted); margin: 12px 0 0; font-weight: 450;">{{ route.body }}</p>
@@ -55,13 +55,13 @@
   </section>
 
   <!-- FORM + DIRECT -->
-  <section style="max-width: 1280px; margin: 0 auto; padding: 0 48px 120px;">
-    <div class="reveal" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;">
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 8vw, 120px);">
+    <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
       <!-- form -->
-      <div style="background: var(--color-lifted); border: 1px solid var(--border-hairline); border-radius: 28px; padding: 44px;">
+      <div style="background: var(--color-lifted); border: 1px solid var(--border-hairline); border-radius: 28px; padding: clamp(24px, 5vw, 44px);">
         <span class="botfolio-eyebrow">Send a note</span>
-        <h2 style="font-size: 27px; font-weight: 600; letter-spacing: -0.7px; margin: 16px 0 28px;">Start the conversation.</h2>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <h2 style="font-size: clamp(22px, 4vw, 27px); font-weight: 600; letter-spacing: -0.7px; margin: 16px 0 28px;">Start the conversation.</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;">
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <label style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Name</label>
             <input class="bf-field" type="text" placeholder="Your name">
@@ -83,7 +83,7 @@
       </div>
 
       <!-- direct -->
-      <div style="position: relative; overflow: hidden; background: radial-gradient(130% 130% at 80% 12%, #2a1d15 0%, #161311 55%, #0d0c0b 100%); border-radius: 28px; padding: 44px; color: var(--text-on-ink); display: flex; flex-direction: column;">
+      <div style="position: relative; overflow: hidden; background: radial-gradient(130% 130% at 80% 12%, #2a1d15 0%, #161311 55%, #0d0c0b 100%); border-radius: 28px; padding: clamp(24px, 5vw, 44px); color: var(--text-on-ink); display: flex; flex-direction: column;">
         <svg viewBox="0 0 320 320" style="position: absolute; right: -50px; top: -50px; width: 280px; height: 280px; opacity: 0.7;" fill="none"><g class="bf-orbit"><circle cx="160" cy="160" r="120" stroke="rgba(243,115,56,0.28)" stroke-width="1.2"></circle><circle cx="160" cy="40" r="5" fill="#f37338"></circle></g></svg>
         <div style="position: relative;">
           <span class="botfolio-eyebrow" style="color: #f3f0ee;">Direct</span>

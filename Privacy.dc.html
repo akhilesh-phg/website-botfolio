@@ -13,7 +13,7 @@
   body { background: var(--color-canvas); margin: 0; }
   .bf-cta { transition: transform 130ms ease; text-decoration: none; }
   .bf-cta:active { transform: scale(0.97); }
-  .pp-section { border-top: 1px solid var(--border-hairline); padding: 48px 0; display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+  .pp-section { border-top: 1px solid var(--border-hairline); padding: 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
   .pp-num { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; padding-top: 6px; }
   .pp-body h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; margin: 28px 0 10px; color: var(--color-ink); }
   .pp-body p { font-size: 16.5px; line-height: 1.68; color: var(--text-muted); margin: 0 0 16px; font-weight: 450; }
@@ -31,11 +31,11 @@
   <dc-import name="BotfolioNav" active="" hint-size="100%,72px"></dc-import>
 
   <!-- HERO -->
-  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 48px 56px;">
+  <section style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 8vw, 72px) clamp(16px, 4vw, 48px) clamp(32px, 6vw, 56px);">
     <div style="max-width: 720px;">
       <span class="botfolio-eyebrow">Legal</span>
-      <h1 style="font-size: 52px; line-height: 53px; letter-spacing: -1.4px; margin: 20px 0 0;">Privacy policy</h1>
-      <div style="display: flex; gap: 24px; margin-top: 20px; font-size: 14px; color: var(--text-secondary);">
+      <h1 style="font-size: clamp(30px, 6vw, 52px); line-height: 1.05; letter-spacing: -1.4px; margin: 20px 0 0;">Privacy policy</h1>
+      <div style="display: flex; gap: 24px; margin-top: 20px; font-size: 14px; color: var(--text-secondary); flex-wrap: wrap;">
         <span><strong style="color: var(--color-ink); font-weight: 600;">Effective date:</strong> May 21, 2026</span>
         <span><strong style="color: var(--color-ink); font-weight: 600;">Last updated:</strong> May 21, 2026</span>
       </div>
@@ -43,7 +43,7 @@
   </section>
 
   <!-- CONTENT -->
-  <article style="max-width: 1280px; margin: 0 auto; padding: 0 48px 112px;">
+  <article style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 10vw, 112px);">
 
     <p class="pp-intro" style="max-width: 800px; font-size: 18px; line-height: 1.68; color: var(--text-muted); font-weight: 450; margin: 0 0 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border-hairline);">This Privacy Policy describes how Purplehornbill Global Private Limited ("Company," "we," "us," or "our") collects, uses, shares, and protects personal information obtained through our website at purplehornbill.com (the "Site"). By accessing or using the Site, you agree to the terms of this Privacy Policy. This Policy applies to all visitors, users, and others who access the Site.</p>
 
